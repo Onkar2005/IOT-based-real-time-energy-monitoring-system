@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ESP32 Power Monitor - Real-time Electrical Monitoring</title>
+    <meta name="description" content="Professional electrical monitoring dashboard for ESP32 with PZEM-004T sensor. Monitor voltage, current, power, energy, frequency and power factor in real-time.">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="main-title">
+                    <i class="fas fa-bolt"></i>
+                    ESP32 Power Monitor
+                </h1>
+                <p class="subtitle">Real-time electrical monitoring with PZEM-004T sensor</p>
+                
+                <!-- Connection Status -->
+                <div class="status-badge" id="statusBadge">
+                    <div class="status-dot" id="statusDot"></div>
+                    <span id="statusText">Disconnected</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Configuration Panel -->
+        <section class="config-section">
+            <div class="config-card">
+                <h3><i class="fas fa-cog"></i> Authentication section</h3>
+                <div class="config-inputs">
+                    <input 
+                        type="password" 
+                        id="authToken" 
+                        placeholder="Enter your Blynk Auth Token"
+                        class="token-input"
+                    >
+                    <button onclick="connectToBlynk()" class="connect-btn">
+                        <i class="fas fa-plug"></i>
+                        Connect
+                    </button>
+                </div>
+                <div class="last-update" id="lastUpdate">
+                    Last updated: Never
+                </div>
+            </div>
+        </section>
+
+        <!-- Gauges Dashboard -->
+        <section class="dashboard">
+            <div class="gauges-grid">
+
+                <!-- Voltage Gauge -->
+                <div class="gauge-card" data-delay="0">
+                    <div class="card-header">
+                        <div class="icon-wrapper voltage-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <div class="gauge-info">
+                            <h4>Voltage</h4>
+                            <div class="value-display">
+                                <span class="value" id="voltageValue">0.0</span>
+                                <span class="unit">V</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gauge-container">
+                        <canvas id="voltageGauge" class="gauge-canvas"></canvas>
+                        <div class="gauge-center">
+                            <span class="percentage" id="voltagePercent">0%</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill voltage-progress" id="voltageProgress"></div>
+                    </div>
+                    <div class="range-labels">
+                        <span>0V</span>
+                        <span>300V</span>
+                    </div>
+                </div>
+
+                <!-- Current Gauge -->
+                <div class="gauge-card" data-delay="100">
+                    <div class="card-header">
+                        <div class="icon-wrapper current-icon">
+                            <i class="fas fa-tachometer-alt"></i>
+                        </div>
+                        <div class="gauge-info">
+                            <h4>Current</h4>
+                            <div class="value-display">
+                                <span class="value" id="currentValue">0.0</span>
+                                <span class="unit">A</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gauge-container">
+                        <canvas id="currentGauge" class="gauge-canvas"></canvas>
+                        <div class="gauge-center">
+                            <span class="percentage" id="currentPercent">0%</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill current-progress" id="currentProgress"></div>
+                    </div>
+                    <div class="range-labels">
+                        <span>0A</span>
+                        <span>50A</span>
+                    </div>
+                </div>
+
+                <!-- Power Gauge -->
+                <div class="gauge-card" data-delay="200">
+                    <div class="card-header">
+                        <div class="icon-wrapper power-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="gauge-info">
+                            <h4>Power</h4>
+                            <div class="value-display">
+                                <span class="value" id="powerValue">0.0</span>
+                                <span class="unit">W</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gauge-container">
+                        <canvas id="powerGauge" class="gauge-canvas"></canvas>
+                        <div class="gauge-center">
+                            <span class="percentage" id="powerPercent">0%</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill power-progress" id="powerProgress"></div>
+                    </div>
+                    <div class="range-labels">
+                        <span>0W</span>
+                        <span>20,000W</span>
+                    </div>
+                </div>
+
+                <!-- Energy Gauge -->
+                <div class="gauge-card" data-delay="300">
+                    <div class="card-header">
+                        <div class="icon-wrapper energy-icon">
+                            <i class="fas fa-battery-three-quarters"></i>
+                        </div>
+                        <div class="gauge-info">
+                            <h4>Energy</h4>
+                            <div class="value-display">
+                                <span class="value" id="energyValue">0.0</span>
+                                <span class="unit">kWh</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gauge-container">
+                        <canvas id="energyGauge" class="gauge-canvas"></canvas>
+                        <div class="gauge-center">
+                            <span class="percentage" id="energyPercent">0%</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill energy-progress" id="energyProgress"></div>
+                    </div>
+                    <div class="range-labels">
+                        <span>0kWh</span>
+                        <span>999kWh</span>
+                    </div>
+                </div>
+
+                <!-- Frequency Gauge -->
+                <div class="gauge-card" data-delay="400">
+                    <div class="card-header">
+                        <div class="icon-wrapper frequency-icon">
+                            <i class="fas fa-wave-square"></i>
+                        </div>
+                        <div class="gauge-info">
+                            <h4>Frequency</h4>
+                            <div class="value-display">
+                                <span class="value" id="frequencyValue">0.0</span>
+                                <span class="unit">Hz</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gauge-container">
+                        <canvas id="frequencyGauge" class="gauge-canvas"></canvas>
+                        <div class="gauge-center">
+                            <span class="percentage" id="frequencyPercent">0%</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill frequency-progress" id="frequencyProgress"></div>
+                    </div>
+                    <div class="range-labels">
+                        <span>45Hz</span>
+                        <span>65Hz</span>
+                    </div>
+                </div>
+
+                <!-- Power Factor Gauge -->
+                <div class="gauge-card" data-delay="500">
+                    <div class="card-header">
+                        <div class="icon-wrapper pf-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <div class="gauge-info">
+                            <h4>Power Factor</h4>
+                            <div class="value-display">
+                                <span class="value" id="powerFactorValue">0.0</span>
+                                <span class="unit">PF</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="gauge-container">
+                        <canvas id="powerFactorGauge" class="gauge-canvas"></canvas>
+                        <div class="gauge-center">
+                            <span class="percentage" id="powerFactorPercent">0%</span>
+                        </div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill pf-progress" id="powerFactorProgress"></div>
+                    </div>
+                    <div class="range-labels">
+                        <span>0.0</span>
+                        <span>1.0</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="Logic.js"></script>
+</body>
+</html>

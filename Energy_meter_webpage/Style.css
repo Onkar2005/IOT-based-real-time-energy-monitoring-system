@@ -1,0 +1,443 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #000000;
+    background-image: 
+        radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 40% 80%, rgba(120, 219, 255, 0.3) 0%, transparent 50%);
+    min-height: 100vh;
+    color: #ffffff;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Header Styles */
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 40px 0;
+}
+
+.header-content {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+.main-title {
+    font-size: 3.5rem;
+    font-weight: 700;
+    background: linear-gradient(45deg, #ff0080, #7928ca, #00d4ff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 15px;
+    text-shadow: 0 0 30px rgba(255, 0, 128, 0.5);
+}
+
+.main-title i {
+    margin-right: 15px;
+    color: #ffff00;
+    text-shadow: 0 0 20px #ffff00;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #b3b3b3;
+    margin-bottom: 25px;
+    font-weight: 300;
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    background: rgba(20, 20, 20, 0.8);
+    border-radius: 25px;
+    border: 1px solid #333;
+    backdrop-filter: blur(10px);
+    font-weight: 500;
+}
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ff4444;
+    animation: pulse 2s infinite;
+}
+
+.status-dot.connected {
+    background: #00ff88;
+    box-shadow: 0 0 10px #00ff88;
+}
+
+.status-dot.connecting {
+    background: #ffaa00;
+    box-shadow: 0 0 10px #ffaa00;
+}
+
+/* Config Section */
+.config-section {
+    margin-bottom: 40px;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+}
+
+.config-card {
+    background: rgba(20, 20, 20, 0.9);
+    border-radius: 15px;
+    padding: 30px;
+    border: 1px solid #333;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.config-card h3 {
+    color: #00d4ff;
+    margin-bottom: 20px;
+    font-size: 1.3rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.config-inputs {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+
+.token-input {
+    flex: 1;
+    min-width: 300px;
+    padding: 15px 20px;
+    background: rgba(40, 40, 40, 0.8);
+    border: 2px solid #444;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+.token-input:focus {
+    outline: none;
+    border-color: #00d4ff;
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+}
+
+.connect-btn {
+    padding: 15px 30px;
+    background: linear-gradient(45deg, #7928ca, #ff0080);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.connect-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(121, 40, 202, 0.4);
+}
+
+.last-update {
+    color: #888;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* Dashboard Grid */
+.dashboard {
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+}
+
+.gauges-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+}
+
+/* Gauge Cards */
+.gauge-card {
+    background: rgba(15, 15, 15, 0.95);
+    border-radius: 20px;
+    padding: 25px;
+    border: 1px solid #333;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    backdrop-filter: blur(15px);
+    opacity: 0;
+    transform: translateY(30px);
+    animation: slideInUp 0.6s ease-out forwards;
+}
+
+.gauge-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.icon-wrapper {
+    width: 60px;
+    height: 60px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    font-size: 24px;
+    background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+    box-shadow: 0 8px 25px var(--shadow-color);
+}
+
+.voltage-icon {
+    --primary-color: #00ff88;
+    --secondary-color: #00cc6a;
+    --shadow-color: rgba(0, 255, 136, 0.4);
+}
+
+.current-icon {
+    --primary-color: #ffaa00;
+    --secondary-color: #ff8800;
+    --shadow-color: rgba(255, 170, 0, 0.4);
+}
+
+.power-icon {
+    --primary-color: #ff4444;
+    --secondary-color: #cc0000;
+    --shadow-color: rgba(255, 68, 68, 0.4);
+}
+
+.energy-icon {
+    --primary-color: #aa88ff;
+    --secondary-color: #8866cc;
+    --shadow-color: rgba(170, 136, 255, 0.4);
+}
+
+.frequency-icon {
+    --primary-color: #00d4ff;
+    --secondary-color: #0099cc;
+    --shadow-color: rgba(0, 212, 255, 0.4);
+}
+
+.pf-icon {
+    --primary-color: #88ff88;
+    --secondary-color: #66cc66;
+    --shadow-color: rgba(136, 255, 136, 0.4);
+}
+
+.gauge-info h4 {
+    font-size: 1.1rem;
+    color: #ccc;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.value-display {
+    display: flex;
+    align-items: baseline;
+}
+
+.value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0 10px currentColor;
+}
+
+.unit {
+    font-size: 0.9rem;
+    color: #888;
+    margin-left: 5px;
+}
+
+/* Gauge Container */
+.gauge-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.gauge-canvas {
+    width: 200px;
+    height: 200px;
+}
+
+.gauge-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+.percentage {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0 15px currentColor;
+}
+
+/* Progress Bar */
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 15px 0 10px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    position: relative;
+    overflow: hidden;
+}
+
+.voltage-progress {
+    background: linear-gradient(90deg, #00ff88, #00cc6a);
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.6);
+}
+
+.current-progress {
+    background: linear-gradient(90deg, #ffaa00, #ff8800);
+    box-shadow: 0 0 15px rgba(255, 170, 0, 0.6);
+}
+
+.power-progress {
+    background: linear-gradient(90deg, #ff4444, #cc0000);
+    box-shadow: 0 0 15px rgba(255, 68, 68, 0.6);
+}
+
+.energy-progress {
+    background: linear-gradient(90deg, #aa88ff, #8866cc);
+    box-shadow: 0 0 15px rgba(170, 136, 255, 0.6);
+}
+
+.frequency-progress {
+    background: linear-gradient(90deg, #00d4ff, #0099cc);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.6);
+}
+
+.pf-progress {
+    background: linear-gradient(90deg, #88ff88, #66cc66);
+    box-shadow: 0 0 15px rgba(136, 255, 136, 0.6);
+}
+
+.range-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: #888;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(1.1);
+    }
+}
+
+/* Animation Delays */
+.gauge-card[data-delay="0"] { animation-delay: 0.1s; }
+.gauge-card[data-delay="100"] { animation-delay: 0.2s; }
+.gauge-card[data-delay="200"] { animation-delay: 0.3s; }
+.gauge-card[data-delay="300"] { animation-delay: 0.4s; }
+.gauge-card[data-delay="400"] { animation-delay: 0.5s; }
+.gauge-card[data-delay="500"] { animation-delay: 0.6s; }
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+    }
+    
+    .main-title {
+        font-size: 2.5rem;
+    }
+    
+    .gauges-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .config-inputs {
+        flex-direction: column;
+    }
+    
+    .token-input {
+        min-width: 100%;
+    }
+    
+    .gauge-card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .main-title {
+        font-size: 2rem;
+    }
+    
+    .value {
+        font-size: 1.5rem;
+    }
+    
+    .gauge-canvas {
+        width: 150px;
+        height: 150px;
+    }
+}
